@@ -1,0 +1,169 @@
+---
+layout: null
+permalink: /r/
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 受け取りのページは検索に出さない。ほかのサイトへ移るときに、このページのアドレスを渡さない -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F1E7">
+<title>livret のカードが届いたよ</title>
+<!--
+  受け取りリンク（https://livret-app.github.io/r/#code=XXXX）のページ。原本は livret のリポジトリの docs/legal/r.html。
+  受け取りコードは「#」のうしろにあり、ブラウザはこの部分をサーバーに送らない。
+  このページはほかのサイトの部品（フォント・解析・広告）を読み込まない。コードはこの端末の中だけで扱う。
+-->
+<style>
+  :root {
+    --paper: #F6F1E7; --grid: #EDE6D8; --card: #FFFDF8; --ink: #2B2722; --muted: #6B6359;
+    --yellow: #F5D76E; --mint: #A9D3C5; --coral: #F2B5A7; --lavender: #C9B8E6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    line-height: 1.7;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  main { max-width: 440px; margin: 0 auto; padding: 32px 20px calc(48px + env(safe-area-inset-bottom)); }
+  .brand { text-align: center; margin-bottom: 20px; }
+  .brand b { display: block; font-size: 34px; letter-spacing: .04em; font-weight: 800; }
+  .brand span { font-size: 12px; letter-spacing: .4em; color: var(--muted); }
+  h1 {
+    font-size: 22px; margin: 0 0 24px; text-align: center; font-weight: 800;
+    background: linear-gradient(transparent 58%, var(--lavender) 58%, var(--lavender) 92%, transparent 92%);
+    display: table; margin-left: auto; margin-right: auto; padding: 0 4px;
+  }
+  .slip {
+    position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 4px;
+    padding: 26px 18px 18px; margin: 0 0 28px; box-shadow: 4px 4px 0 var(--ink);
+  }
+  .tape {
+    position: absolute; top: -11px; width: 64px; height: 20px; opacity: .85; border-radius: 2px;
+  }
+  .who { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; width: 100%;
+    border: 2px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink);
+    font: inherit; font-size: 17px; font-weight: 800; color: var(--ink); text-decoration: none;
+    background: var(--yellow); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.white { background: var(--card); }
+  .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .hint { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+  .code {
+    margin: 12px 0; padding: 10px 12px; border: 1.5px dashed var(--muted); border-radius: 4px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 15px; word-break: break-all; user-select: all;
+    -webkit-user-select: all; background: #fff;
+  }
+  .note { font-size: 13px; color: var(--muted); }
+  .note p { margin: 0 0 8px; }
+  .warn { display: none; }
+  footer { margin-top: 32px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><b>livret</b><span>リヴレ</span></div>
+
+  <h1 id="title">カードが届いてるよ</h1>
+
+  <p class="slip warn" id="line-warn">
+    <span class="tape" style="background:var(--coral);right:24px"></span>
+    LINE の中で開いているみたい。うまく開かないときは、右下（または右上）のメニューから「ブラウザで開く」を選んでね。
+  </p>
+
+  <section class="slip" id="has-app">
+    <span class="tape" style="background:var(--lavender);left:24px;transform:rotate(-5deg)"></span>
+    <p class="who">livret を持っている人</p>
+    <a class="btn" id="open" href="#" aria-disabled="true">livret で開く</a>
+    <p class="hint">アプリの「カードを受け取る」が開くよ。ログインしていない人は、ログインしたあとに受け取れるよ。</p>
+  </section>
+
+  <section class="slip">
+    <span class="tape" style="background:var(--mint);right:24px;transform:rotate(4deg)"></span>
+    <p class="who">まだ持っていない人</p>
+    <a class="btn white" id="store" href="https://apps.apple.com/app/apple-store/id6849826629?pt=130035200&amp;ct=invite&amp;mt=8">App Store で入手</a>
+    <p class="hint">入れて登録したら、このページに戻って「livret で開く」を押してね。</p>
+  </section>
+
+  <section class="slip" id="fallback">
+    <span class="tape" style="background:var(--yellow);left:24px;transform:rotate(3deg)"></span>
+    <p class="who">開けないときは</p>
+    <p class="hint" style="margin-top:0">受け取りコードをコピーして、livret の「バインダー」→「カードを受け取る」に貼り付けてね。</p>
+    <div class="code" id="code"></div>
+    <button class="btn white" id="copy" type="button">受け取りコードをコピー</button>
+  </section>
+
+  <div class="note">
+    <p>受け取れるのは1回だけ・30日間。このページのアドレスは、ほかの人に送らないでね（先に開いた人が受け取れちゃうよ）。</p>
+    <p>livret は、プロフ帳 × トリセツのカードを、交換した相手にだけ手渡すアプリだよ。</p>
+  </div>
+
+  <footer>
+    <a href="/">livret について</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/support/">サポート</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var m = location.hash.match(/(?:^#|&)code=([A-Za-z0-9_-]{16,64})/);
+  var code = m ? m[1] : null;
+  var open = document.getElementById('open');
+  var codeBox = document.getElementById('code');
+  var copy = document.getElementById('copy');
+
+  // どこから来たか（# の前の印）で、App Store のキャンペーンの印を切り替える。メッセージから来た人は ct=invite（既定）
+  if (/[?&]via=qr(&|$)/.test(location.search)) {
+    document.getElementById('store').href =
+      'https://apps.apple.com/app/apple-store/id6849826629?pt=130035200&ct=qr&mt=8';
+  }
+
+  // LINE のアプリ内ブラウザでは、アプリを開くリンクが効かないことがある
+  if (/ Line\//i.test(navigator.userAgent)) document.getElementById('line-warn').style.display = 'block';
+
+  if (!code) {
+    document.getElementById('title').textContent = '受け取りコードが見つからないよ';
+    document.getElementById('fallback').style.display = 'none';
+    open.textContent = 'livret で開く（コードなし）';
+    open.removeAttribute('aria-disabled');
+    open.href = 'livret://';
+    document.querySelector('#has-app .hint').textContent =
+      '届いたメッセージのリンクを、もう一度まるごと開いてみてね。';
+    return;
+  }
+
+  open.href = 'livret://receive?code=' + encodeURIComponent(code);
+  open.removeAttribute('aria-disabled');
+  codeBox.textContent = code;
+
+  copy.addEventListener('click', function () {
+    var done = function () {
+      copy.textContent = 'コピーした！';
+      setTimeout(function () { copy.textContent = '受け取りコードをコピー'; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () {});
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(codeBox);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+})();
+</script>
+</body>
+</html>
